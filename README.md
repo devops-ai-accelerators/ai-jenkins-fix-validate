@@ -18,12 +18,12 @@ Managing Jenkins pipeline failures manually is time-consuming. This tool automat
 ---
 
 ## 🔄 Flow Summary
-**    - User accesses dashboard via browser
+    - User accesses dashboard via browser
     - Express server fetches failed builds from Jenkins
     - Console logs are downloaded and stored locally
     - Logs sent to Mistral AI for analysis
     - AI returns recommendation and corrected Jenkinsfile
-    - User views and applies fix via GitHub API**
+    - User views and applies fix via GitHub API
 
 
 ## **🛠 Prerequisites**
