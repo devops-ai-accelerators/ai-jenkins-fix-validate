@@ -1,6 +1,3 @@
-Here’s a polished and comprehensive `README.md` tailored for your AI-powered Jenkins troubleshooting dashboard, Shakil. It’s structured for clarity, professionalism, and stakeholder confidence:
-
----
 
 # 🧠 Jenkins AI Troubleshooting Dashboard
 
