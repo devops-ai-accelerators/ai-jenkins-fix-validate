@@ -1,145 +1,184 @@
+---
 
-# 🧠 Jenkins AI Troubleshooting Dashboard
+#                    **AI-Powered Jenkins Build Failure Management Tool**  
 
-An intelligent, full-stack Node.js application that automates Jenkins build failure analysis using Mistral AI and applies fixes directly to GitHub. Designed for DevOps teams seeking operational clarity, faster remediation, and seamless CI/CD workflows.
+
+## **🚀 Introduction**  
+Managing Jenkins pipeline failures manually is time-consuming. This tool automates **failure detection, troubleshooting, and fixing using AI-powered recommendations**, making DevOps workflows more efficient with less manual effots.
+
+![image](https://github.com/user-attachments/assets/c76027f7-b64b-4556-97f0-97d305bc9f46)
+
+## **🔑 Key Features**
+✅ **Automated Build Failure Detection** – Identifies failed Jenkins builds.  
+✅ **AI-Powered Error Analysis** – Uses Mistral AI to analyze logs and suggest fixes.  
+✅ **Smart Jenkinsfile Corrections** – Extracts AI-suggested fixes and applies them.  
+✅ **One-Click Fix Application** – Pushes AI-generated Jenkinsfile updates to GitHub automatically.  
+✅ **Enhanced UI** – Displays AI recommendations and toggles for error logs.  
 
 ---
 
-## 📌 Features
-
-- 🔍 View failed Jenkins builds in a clean dashboard
-- 📄 Inspect detailed console logs
-- 🤖 Get AI-generated recommendations and corrected Jenkinsfiles
-- 🚀 Apply fixes directly to GitHub with one click
-- 🧠 Powered by Mistral AI for deterministic, actionable insights
-
----
-
-## 🎯 Purpose
-
-This tool eliminates manual log parsing and trial-and-error debugging by integrating Jenkins, Mistral AI, and GitHub into a unified troubleshooting workflow. It empowers developers to resolve CI/CD issues faster and with greater confidence.
+## **🛠 Prerequisites**
+Before installing, ensure you have the following:
+- **Ubuntu Server**
+- **Jenkins installed**
+- **GitHub repository with a Jenkinsfile**
+- **GitHub API token**
+- **Mistral AI API key**
+- **Node.js installed**
 
 ---
 
-## 🏗️ Architecture Overview
-
-![Architecture Diagram](attachment:jenkins_ai_architecture.png)
-
-### 🔄 Flow Summary
-
-1. User accesses dashboard via browser
-2. Express server fetches failed builds from Jenkins
-3. Console logs are downloaded and stored locally
-4. Logs sent to Mistral AI for analysis
-5. AI returns recommendation and corrected Jenkinsfile
-6. User views and applies fix via GitHub API
-
----
-
-## ⚙️ Tech Stack
-
-- **Backend**: Node.js + Express
-- **Frontend**: HTML + CSS (server-rendered)
-- **AI Engine**: Mistral AI
-- **CI/CD Source**: Jenkins
-- **Version Control**: GitHub
-- **Storage**: Local filesystem for logs
-
----
-
-## 🚀 Getting Started
-
-### 1. Clone the Repository
-
+## **📥 Installation Guide**
+### **1️⃣ Install Jenkins on Ubuntu**
+#### **Step 1: Update and Install Java**
 ```bash
-git clone https://github.com/your-username/jenkins-ai-dashboard.git
-cd jenkins-ai-dashboard
+sudo apt update
+sudo apt install openjdk-11-jdk -y
+java -version  # Verify installation
+```
+#### **Step 2: Install Jenkins**
+```bash
+wget -q -O - https://pkg.jenkins.io/debian/jenkins.io.key | sudo apt-key add -
+sudo sh -c 'echo deb http://pkg.jenkins.io/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
+sudo apt update
+sudo apt install jenkins -y
+```
+#### **Step 3: Start & Enable Jenkins**
+```bash
+sudo systemctl start jenkins
+sudo systemctl enable jenkins
+```
+#### **Step 4: Access Jenkins**
+Navigate to:
+```
+http://yourIP:8080/
+```
+Retrieve the admin password:
+```bash
+sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+```
+Follow the UI prompts to complete the setup.
+
+---
+
+### **2️⃣ Generate API Token for Jenkins**
+- **Login to Jenkins**
+- Navigate to **Manage Jenkins > Manage Users**
+- Click your username and go to **Configure**
+- Under **API Token**, click **Add new Token** and save it.
+
+---
+
+### **3️⃣ Setup GitHub Repository & API Token**
+#### **Step 1: Create a GitHub Repository**
+- Go to **GitHub** and create a repository.
+- Add a **Jenkinsfile** inside the repository.
+
+#### **Step 2: Generate GitHub Token**
+- Go to **GitHub > Developer Settings > Personal Access Tokens**
+- Click **Generate new token** with the following permissions:
+  - `repo`
+  - `workflow`
+  - `admin:repo_hook`
+- Save the token securely.
+
+---
+
+### **4️⃣ Get Mistral AI API Key**
+- Visit **[Mistral AI](https://mistral.ai/)**
+- Sign in and navigate to **API Keys**
+- Generate a new API key and store it securely.
+
+---
+
+### **5️⃣ Clone and Setup the Node.js Application**
+#### **Step 5: Clone Node.js Files from GitHub**
+```bash
+git clone https://github.com/shakilmunavary/AI-Powered-Jenkins-BuildFailure-Management.git
+cd AI-Powered-Jenkins-BuildFailure-Management/nodeJs
 ```
 
-### 2. Install Dependencies
-
+#### **Step 6: Install Dependencies**
 ```bash
 npm install
 ```
 
-### 3. Configure Environment Variables
-
-Create two files:
-
-#### `.env`
-```env
-JENKINS_URL=https://your-jenkins-url
-JENKINS_USER=admin
-JENKINS_TOKEN=your-token
-GITHUB_TOKEN=your-github-token
-GITHUB_REPO=your-username/your-repo
-```
-
-#### `.env.mistral.ai`
-```env
-MISTRAL_API_KEY=your-mistral-key
-```
-
-### 4. Run the Server
-
+#### **Step 7: Start the Server**
 ```bash
 node app.js
 ```
 
-### 5. Access the Dashboard
-
-Visit: `http://localhost:3001/jenkinsfix`
-
 ---
 
-## 📁 File Structure
+## **⚙️ Setting Up Environment Variables**
+Create two environment files with credentials:
 
+#### **`.env`**
+```bash
+JENKINS_URL=http://yourIP:8080/
+JENKINS_USER=xyz
+JENKINS_API_TOKEN=yourJenkinsToken
+JENKINS_JOB_NAME=SimpleTomcatApplication
+GITHUB_REPONAME=YourRepoWhereYouHaveJenkinsFile
+GITHUB_TOKEN=gitHubApiToken
+GITHUB_OWNERNAME=gitHubRepoOwnerName
 ```
-project-root/
-├── app.js
-├── jenkins_logs/
-├── .env
-├── .env.mistral.ai
+#### **`.env.mistral.ai`**
+```bash
+MISTRAL_API_KEY=YourMistralApiKey
 ```
 
 ---
 
-## 📡 API Endpoints
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/jenkinsfix` | GET | Dashboard view |
-| `/jenkinsfix/recommendation/:buildNumber` | GET | Fetch AI recommendation |
-| `/jenkinsfix/apply-fix/:buildNumber` | POST | Apply fix to GitHub |
-
----
-
-## 🧪 Usage Guide
-
-- Click “Show Jenkins Logs” to inspect errors
-- Click “Show me AI recommendation” to get suggestions
-- Click “Apply Fix” to commit corrected Jenkinsfile to GitHub
+## **📂 Project Directory Structure**
+```
+AI-Powered-Jenkins-BuildFailure-Management/
+│── jenkins_logs/              # Stores logs and AI-generated Jenkinsfile fixes
+│── .env                        # Stores Jenkins & GitHub credentials
+│── .env.mistral.ai              # Stores Mistral AI credentials
+│── nodeJs/                      # Contains app.js and index.ejs
+│    ├── app.js                  # Main backend logic
+│    ├── index.ejs                # Frontend UI for displaying builds & AI recommendations
+│── package.json                  # Dependencies & metadata
+│── README.md                     # Documentation
+```
 
 ---
 
-## 🛡️ Security Notes
+## **📡 How It Works**
+### **1️⃣ Fetch Failed Builds**
+- Retrieves failed builds from Jenkins.
 
-- SSL verification is disabled for Jenkins (can be hardened)
-- GitHub commits use base64 encoding and SHA validation
-- Ensure `.env` files are excluded from version control
+### **2️⃣ Download Error Logs**
+- Stores logs for AI analysis.
+
+### **3️⃣ Fetch Existing Jenkinsfile**
+- Retrieves pipeline configuration from GitHub.
+
+### **4️⃣ Analyze & Recommend Fixes**
+- AI suggests optimized Jenkinsfile updates.
+
+### **5️⃣ Apply AI Fix**
+- One-click commit of recommended fixes to the repository.
+
+
+## **🖼️ WebUI Screen**
+-
+![image](https://github.com/user-attachments/assets/56a25e84-7005-420f-be9f-1d5c005cc4f7)
+
+-
+
+## **🔎 Troubleshooting**
+### ❌ **Jenkins API Authentication Issue**
+- Ensure **valid API token** is generated in Jenkins.
+
+### ❌ **AI Fix Not Generated**
+- Verify `.env.mistral.ai` contains the correct **Mistral API Key**.
+- Ensure logs are **available** for AI analysis.
+
+### ❌ **Fix Not Applied to GitHub**
+- Ensure `GITHUB_TOKEN` has **repo access permissions**.
+- Verify the repository contains a **Jenkinsfile**.
 
 ---
 
-## 🤝 Contributing
-
-Pull requests are welcome. For major changes, please open an issue first to discuss what you’d like to change.
-
----
-
-## 📄 License
-
-[MIT](LICENSE)
-
----
-
-Would you like me to scaffold a GitHub Actions workflow or add badges for build status and linting next?
